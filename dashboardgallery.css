@@ -1,0 +1,136 @@
+
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: linear-gradient(180deg, #0f172a, #020617);
+  color: #fff;
+}
+
+.gallery-container {
+  max-width: 1400px;
+  margin: auto;
+  text-align: center;
+  padding: 30px;
+}
+
+.title {
+  font-size: 32px;
+  color: #22d3ee;
+}
+
+.subtitle {
+  color: #94a3b8;
+  margin-bottom: 25px;
+}
+
+.main-view {
+  position: relative;
+  background: #1e293b;
+  border-radius: 14px;
+  padding: 15px;
+}
+
+.main-view img {
+  width: 100%;
+  border-radius: 10px;
+}
+
+/* Main image sizing helpers */
+/* Default: full-width but constrained, fixed height with cover */
+#mainImage {
+  width: 100%;
+  max-width: 1000px;   /* maximum visual width */
+  height: 500px;       /* preview height - change as needed */
+  object-fit: cover;   /* crop to fill the box without distortion */
+  object-position: center;
+  border-radius: 10px;
+  display: block;
+  margin: 0 auto;
+}
+
+/* Responsive adjustments */
+@media (max-width: 900px) {
+  #mainImage {
+    height: 360px;
+  }
+}
+
+@media (max-width: 480px) {
+  #mainImage {
+    height: 220px;
+  }
+}
+
+/* Alternative helper classes you can apply to the img element:
+   - .main-fixed (exact px width/height)
+   - .main-responsive (keeps an aspect-ratio box)
+*/
+.main-fixed {
+  width: 800px;
+  height: 450px;
+  object-fit: cover;
+}
+
+.main-responsive {
+  width: 100%;
+  aspect-ratio: 16/9;
+  height: auto;
+  object-fit: cover;
+}
+
+.nav {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  background: rgba(0,0,0,0.6);
+  border: none;
+  color: white;
+  font-size: 24px;
+  padding: 10px 15px;
+  cursor: pointer;
+  border-radius: 50%;
+}
+
+.left { left: 15px; }
+.right { right: 15px; }
+
+.dashboard-title {
+  margin: 15px 0;
+}
+
+.dots {
+  margin: 10px 0;
+}
+
+.dot {
+  height: 8px;
+  width: 25px;
+  background: #334155;
+  display: inline-block;
+  border-radius: 5px;
+  margin: 0 4px;
+}
+
+.dot.active {
+  background: #22d3ee;
+}
+
+.thumbnails {
+  display: flex;
+  justify-content: center;
+  gap: 15px;
+  margin-top: 20px;
+}
+
+.thumbnails img {
+  width: 200px;
+  border-radius: 10px;
+  cursor: pointer;
+  opacity: 0.6;
+  transition: 0.3s;
+}
+
+.thumbnails img:hover {
+  opacity: 1;
+  transform: scale(1.05);
+}

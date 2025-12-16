@@ -1,0 +1,43 @@
+
+ <link rel="stylesheet" href="dashboardadmin.css" />
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Admin Dashboard</title>
+  <link rel="stylesheet" href="dashboardadmin.css" />
+</head>
+<body>
+
+
+
+
+<h1>Admin Dashboard</h1>
+
+<div class="cards">
+  <div>Total Users: <span id="usersCount">0</span></div>
+  <div>Login Count: <span id="loginCount">0</span></div>
+  <div>Views: <span id="viewsCount">0</span></div>
+  <div>Feedback: <span id="feedbackCount">0</span></div>
+</div>
+
+<h2>Registered Users</h2>
+<table>
+  <thead>
+    <tr>
+      <th>Name</th>
+      <th>Email</th>
+      <th>Status</th>
+    </tr>
+  </thead>
+  <tbody id="userTable"></tbody>
+</table>
+
+
+<h2>Recent Activity</h2>
+<ul id="activityList"></ul>
+
+<script src="dashboardadmin.js"></script>
+</body>
+</html>

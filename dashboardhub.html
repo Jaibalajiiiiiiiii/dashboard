@@ -1,0 +1,195 @@
+<!DOCTYPE html><html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dashboard Hub</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: Arial, sans-serif; }body {
+  background: linear-gradient(180deg, #0b1220, #0e1628);
+  color: #ffffff;
+}
+
+/* Navbar */
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 16px 40px;
+  background: #0f172a;
+  border-bottom: 1px solid #1e293b;
+}
+
+.logo {
+  font-size: 20px;
+  font-weight: bold;
+  color: #38bdf8;
+}
+
+.nav-links a {
+  margin: 0 12px;
+  color: #cbd5f5;
+  text-decoration: none;
+  font-size: 14px;
+}
+
+.nav-links a:hover { color: #38bdf8; }
+
+.logout {
+  background: #1e293b;
+  padding: 8px 14px;
+  border-radius: 8px;
+  color: #fff;
+  text-decoration: none;
+  font-size: 14px;
+}
+
+/* Hero */
+.hero {
+  text-align: center;
+  padding: 60px 20px 40px;
+}
+
+.hero h1 {
+  font-size: 40px;
+  margin-bottom: 10px;
+}
+
+.hero p {
+  color: #94a3b8;
+  max-width: 700px;
+  margin: auto;
+  font-size: 16px;
+}
+
+/* Cards */
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 24px;
+  padding: 40px;
+  max-width: 1200px;
+  margin: auto;
+}
+
+.card {
+  background: #0f172a;
+  border-radius: 16px;
+  padding: 16px;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.4);
+  transition: transform 0.3s;
+}
+
+.card:hover { transform: translateY(-6px); }
+
+.card img {
+  width: 100%;
+  border-radius: 12px;
+  margin-bottom: 16px;
+}
+
+.card h3 {
+  color: #38bdf8;
+  margin-bottom: 8px;
+}
+
+.card p {
+  color: #cbd5f5;
+  font-size: 14px;
+  margin-bottom: 16px;
+}
+
+.card button {
+  width: 100%;
+  background: #38bdf8;
+  border: none;
+  padding: 10px;
+  border-radius: 10px;
+  font-size: 14px;
+  cursor: pointer;
+  color: #0b1220;
+  font-weight: bold;
+}
+
+/* Stats */
+.stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 20px;
+  padding: 20px 40px 60px;
+  max-width: 1000px;
+  margin: auto;
+}
+
+.stat {
+  background: #0f172a;
+  border-radius: 14px;
+  padding: 20px;
+  text-align: center;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+}
+
+.stat h2 { color: #38bdf8; margin-bottom: 6px; }
+.stat p { color: #94a3b8; font-size: 14px; }
+
+  </style>
+</head>
+<body>  <!-- Navbar -->  <div class="navbar">
+    <div class="logo">Income Inequality</div>
+    <div class="nav-links">
+      <a href="homepage.html">Home</a>
+      <a href="dashboardgallery.html">Gallery</a>
+      <a href="dashboardcomparison.html">Compare</a>
+      <a href="searchdashboard.html">Search</a>
+      <a href="dashboardtimeline.html">Timeline</a>
+      <a href="dashboardadmin.html">Admin</a>
+      <a href="dashboardcontact.html">Contact</a>
+    </div>
+    <a class="logout" href="login.html" onclick="localStorage.clear(); sessionStorage.clear();">Logout</a>
+  </div>  <!-- Hero -->  <div class="hero">
+    <h1>Dashboard Hub</h1>
+    <p>Explore three comprehensive Power BI dashboards analyzing global income inequality patterns</p>
+  </div>  <!-- Dashboard Cards -->  <div class="cards">
+    <div class="card">
+      <img src="images/dashboard1.jpg" alt="Global Income Distribution" />
+      <h3>Global Income Distribution Overview</h3>
+      <p>Comprehensive analysis of income distribution patterns across countries and populations worldwide.</p>
+        <a href="visualization for income inequality.pbix 2234.pbix" target="_blank">
+  <button>Explore Dashboard →</button>
+</a>
+
+       
+    </div><div class="card">
+  <img src="images/dashboard2.jpg" alt="Inequality Trends" />
+  <h3>Inequality Trends Over Time</h3>
+  <p>Historical trends showing how income inequality has evolved across different nations.</p>
+        <a href="visualization for income inequality.pbix 2234.pbix" target="_blank">
+  <button>Explore Dashboard →</button>
+</div>
+
+<div class="card">
+  <img src="images/dashboard3.jpg" alt="Country Deep Dive" />
+  <h3>Country-Level Inequality Deep Dive</h3>
+  <p>Detailed country-specific analysis exploring income distribution and Gini index patterns.</p>
+        <a href="visualization for income inequality.pbix 2234.pbix" target="_blank">
+  <button>Explore Dashboard →</button>
+</div>
+
+  </div>   <div class="stats">
+    <div class="stat">
+      <h2>62bn</h2>
+      <p>Total Population</p>
+    </div>
+    <div class="stat">
+      <h2>0.43</h2>
+      <p>Avg Gini Index</p>
+    </div>
+    <div class="stat">
+      <h2>15+</h2>
+      <p>Countries Analyzed</p>
+    </div>
+    <div class="stat">
+      <h2>20+</h2>
+      <p>Years of Data</p>
+    </div>
+  </div></body>
+</html>

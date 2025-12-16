@@ -1,0 +1,20 @@
+/* styles.css — styles for signup.html */
+:root{
+  --bg:#f4f7fb;--card:#ffffff;--accent:#2563eb;--muted:#6b7280;--radius:12px;
+}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0;font-family:Inter,system-ui,Segoe UI,Roboto,Helvetica,Arial,sans-serif;background:var(--bg);color:#0f1724}
+.signup-container{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:24px}
+.signup-form{width:100%;max-width:420px;background:var(--card);border-radius:var(--radius);box-shadow:0 8px 24px rgba(15,23,42,0.08);padding:28px}
+.signup-form h2{margin:0 0 6px;font-size:20px}
+.signup-form p{margin:0 0 14px;color:var(--muted)}
+.signup-form label{display:block;margin-top:10px;margin-bottom:6px;font-size:14px;color:var(--muted)}
+.signup-form input[type="text"],
+.signup-form input[type="email"],
+.signup-form input[type="password"]{
+  width:100%;padding:10px 12px;border:1px solid #e6e9ef;border-radius:8px;font-size:14px;background:transparent;color:inherit
+}
+.submit-btn{margin-top:16px;width:100%;background:var(--accent);color:white;border:0;padding:10px 12px;border-radius:8px;font-weight:600;cursor:pointer}
+.submit-btn:hover{filter:brightness(.98)}
+.signup-form a{color:var(--accent);text-decoration:none}
+@media (max-width:480px){.signup-form{padding:18px;border-radius:10px}}

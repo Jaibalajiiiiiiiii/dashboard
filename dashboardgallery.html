@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Dashboard Gallery</title>
+  <link rel="stylesheet" href="dashboardgallery.css">
+</head>
+<body>
+
+<div class="gallery-container">
+  <h1 class="title">Dashboard Gallery</h1>
+  <p class="subtitle">Browse through all dashboards with auto-slide carousel</p>
+
+
+  <div class="main-view">
+    <button class="nav left" onclick="prevSlide()">❮</button>
+
+    <img id="mainImage" src="dashboard2.jpg" alt="Dashboard">
+   
+
+    <button class="nav right" onclick="nextSlide()">❯</button>
+  </div>
+
+  <h3 class="dashboard-title" id="dashboardTitle">
+    Global Income Distribution Overview
+  </h3>
+
+  <div class="dots" id="dots"></div>
+
+  <div class="thumbnails">
+    <img src="images/dashboard1.jpg" onclick="setSlide(0)">
+    <img src="images/dashboard2.jpg" onclick="setSlide(1)">
+    <img src="images/dashboard1.jpg" onclick="setSlide(2)">
+  </div>
+</div>
+
+<script src="dashboardgallery.js"></script>
+</body>
+</html>
+

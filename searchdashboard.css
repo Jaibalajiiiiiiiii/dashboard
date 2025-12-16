@@ -1,0 +1,91 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Segoe UI", sans-serif;
+}
+
+body {
+    background: radial-gradient(circle at top, #1b2432, #0b0f1a);
+    color: #ffffff;
+    min-height: 100vh;
+}
+
+/* PAGE */
+.search-page {
+    max-width: 800px;
+    margin: auto;
+    padding: 70px 20px;
+}
+
+.search-page h1 {
+    text-align: center;
+    font-size: 38px;
+}
+
+.search-page h1 span {
+    color: #22d3ee;
+}
+
+.subtitle {
+    text-align: center;
+    color: #aab4cf;
+    margin-top: 10px;
+    margin-bottom: 35px;
+}
+
+/* SEARCH BOX */
+.search-box {
+    background: #121826;
+    border-radius: 12px;
+    padding: 15px 20px;
+    box-shadow: 0 0 25px rgba(0,0,0,0.4);
+}
+
+.search-box input {
+    width: 100%;
+    background: transparent;
+    border: none;
+    outline: none;
+    color: white;
+    font-size: 15px;
+}
+
+/* RESULT COUNT */
+.results-count {
+    margin: 25px 5px;
+    color: #9aa4bf;
+    font-size: 14px;
+}
+
+/* RESULTS */
+.results {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.result-card {
+    background: #121826;
+    padding: 20px 22px;
+    border-radius: 12px;
+    box-shadow: 0 0 20px rgba(0,0,0,0.35);
+    transition: 0.3s;
+    cursor: pointer;
+}
+
+.result-card:hover {
+    transform: translateY(-2px);
+    border-left: 4px solid #22d3ee;
+}
+
+.result-card h3 {
+    color: #22d3ee;
+    margin-bottom: 6px;
+}
+
+.result-card p {
+    font-size: 14px;
+    color: #b6c2d9;
+    line-height: 1.5;
+}

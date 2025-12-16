@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login Page</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #0e1117;
+            display: flex;
+            justify-content: center;
+            align-items: center;   
+            height: 100vh;
+            margin: 0;
+        }
+
+        .login-container {
+            background-color: #1c1f2a;
+            padding: 40px;
+            border-radius: 10px;
+            width: 350px;
+            box-shadow: 0 0 15px rgba(0,0,0,0.5);
+            color: white;
+            text-align: center;
+        }
+
+        .login-container h1 {
+            margin-bottom: 10px;
+        }
+
+        .login-container p {
+            font-size: 14px;
+            color: #aaa;
+            margin-bottom: 30px;
+        }
+
+        input[type="text"], input[type="password"] {
+            width: 100%;
+            padding: 12px;
+            margin: 10px 0;
+            border-radius: 5px;
+            border: none;
+        }
+
+        button {
+            width: 100%;
+            padding: 12px;
+            background: #00c6ff;
+            border: none;
+            border-radius: 5px;
+            color: white;
+            font-size: 16px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        button:hover {
+            background: #008ecc;
+        }
+
+        .signup {
+            margin-top: 20px;
+            font-size: 14px;
+        }
+
+        .signup a {
+            color: #00c6ff;
+            text-decoration: none;
+        }
+
+        .demo {
+            margin-top: 20px;
+            font-size: 13px;
+            color: #aaa;
+        }
+    </style>
+</head>
+<body>
+    <div class="login-container">
+        <h1>Welcome Back</h1>
+        <p>Login to explore the dashboards</p>
+        <input type="text" id="username" placeholder="Username / Email" value="admin">
+        <input type="password" id="password" placeholder="Password" value="admin123">
+        <button onclick="login()">Login</button>
+        <div class="signup">
+            Don't have an account? <a href="signup.html">Sign up</a>
+        </div>
+        <div class="demo">
+            Demo Credentials:<br>
+            Username: admin | Password: admin123
+        </div>
+    </div>
+
+    <script>
+        function login(){
+            const userInput = document.getElementById('username').value.trim();
+            const pass = document.getElementById('password').value;
+            if(!userInput || !pass){
+                alert('Please enter username and password');
+                return;
+            }
+
+            
+            const users = JSON.parse(localStorage.getItem('users') || '[]');
+            const matched = users.find(u => (u.email === userInput.toLowerCase() || u.name === userInput) && u.password === pass);
+            if(matched){
+                    // Notify server about the successful login and provide user info
+                    const userPayload = { name: matched.name || matched.email, email: matched.email || matched.name, status: matched.status || 'Active' };
+                    fetch('http://localhost:3000/api/login', {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({ user: userPayload })
+                    }).catch(()=>{/* ignore network errors for demo */});
+
+                    alert('Login successful — redirecting...');
+                    window.location.href = 'homepage.html';
+                    return;
+            }
+
+         
+            if(userInput === 'admin' && pass === 'admin123'){
+                // Notify server about the successful admin login (provide admin user info)
+                const adminPayload = { name: 'admin', email: 'admin@example.com', status: 'Active' };
+                fetch('http://localhost:3000/api/login', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ user: adminPayload })
+                }).catch(()=>{/* ignore network errors for demo */});
+
+                alert('Login successful — redirecting...');
+                window.location.href = 'homepage.html';
+                return;
+            }
+
+            alert('Invalid credentials');
+        }
+       
+function loginUser() {
+  let loginCount = localStorage.getItem("loginCount") || 0;
+  loginCount++;
+
+  localStorage.setItem("loginCount", loginCount);
+
+  alert("Login Successful");
+}
+
+
+
+
+function registerUser() {
+  let name = document.getElementById("name").value;
+  let email = document.getElementById("email").value;
+
+  let users = JSON.parse(localStorage.getItem("users")) || [];
+
+  users.push({
+    name: name,
+    email: email,
+    status: "Active"
+  });
+
+  localStorage.setItem("users", JSON.stringify(users));
+
+  alert("User Registered Successfully");
+}
+
+
+</script>
+
+    
+</body>
+</html>
